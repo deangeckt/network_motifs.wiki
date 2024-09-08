@@ -1,4 +1,4 @@
-# Network motif detection software:
+# Network motif detection software
 The main python entry is motif_search_main.py (will refer to as _main.py_) which can be ran via any shell / script in a command-line-argument fashion:
 ```
 motif_search_main.py —help                    					
@@ -10,7 +10,7 @@ In any case, it is **mandatory** to run from the **root** folder.
 The output of the software depends on the flags, most commonly would be to store the results in a bin result file for later analysis. In any case, the software will print out logs describing the: input network’s properties (#nodes, #edges, #degrees, etc…), the motif-criteria parameters, the enumeration and randomizer algorithms used, and finally the motif table. 
 Note that all logs can be extracted via the binary file at any time.
 
-Detecting motifs includes the following steps:
+Detecting motifs includes the following steps
 1. Enumerate the frequency of each subgraph (size k) of the input network
 2. Generate random networks (based on the input network). For each random graph, enumerate the frequency of each subgraph
 3. Test for a statistical significance of each subgraph
@@ -19,22 +19,23 @@ Detecting motifs includes the following steps:
 
 Each step is implemented in a different python class (described below), and the logic is glued together inside main.py.
 
-## Data structures:
+## Data structures
 The data structures (DS) are the core of the software and later affect the post processing analysis as well. 
 
 The software defines the DS either via python Enum or via [Pydantic](https://docs.pydantic.dev/latest/) (an external python famous package), which can be thought of as a ‘class’ without function (like C structure).
 
 They are located under /utils/types.py
 
-## Main classes:
+## Main classes
 The abstract classes are 
 
-
+TODO:
 Using iso maps in advance vs not…
-Discuss large k, and the mapping function.
+Discuss large k 
+mapping function.
 
 
-## Software flags:
+## Software flags
 * Random seed: a seed set once for the entire program, it mostly affects the random modules such as the randomizer. 
 * Log file: an input path for a log file. The software will save all logs to this file. 
 * Bin file: an input path for a bin ‘result’ file. The software will save all relevant results in the data structure conventions (details below).
