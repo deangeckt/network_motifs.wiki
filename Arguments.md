@@ -1,13 +1,10 @@
-# Arguments
-
-This page provides an overview of the command-line arguments available for configuring and running the program. The arguments are designed to control various aspects of the network analysis, including input files, algorithms, and filtering criteria.
-
-## Command-Line Arguments
+The following are the command-line arguments for the network motif detection main python sofrware.
+Notice that we use default values (an example) for almost every argument, so it's easier to run inside an IDE.
 
 ### General Arguments
 
 - `-rs`, `--random_seed`
-  - **Description:** Random seed for the entire program.
+  - **Description:** a seed set once for the entire program, it mostly affects the random modules such as the _randomizer_. 
   - **Type:** Integer
   - **Default:** `42`
 
@@ -26,11 +23,10 @@ This page provides an overview of the command-line arguments available for confi
 ### Input Files
 
 - `-it`, `--input_type`
-  - **Description:** The type of the input network.
+  - **Description:** The type of the input network
   - **Type:** String
   - **Choices:** `['simple_adj_txt', 'worm_wiring_xlsx', 'polarity_xlsx', 'durbin_txt', 'multilayer', 'graph', 'binary_network_file']`
   - **Default:** `worm_wiring_xlsx`
-  - **Required:** No
 
 - `-inf`, `--input_network_file`
   - **Description:** File path of the input network.
@@ -38,7 +34,7 @@ This page provides an overview of the command-line arguments available for confi
   - **Default:** `networks/data/Cook_2019/SI 2 Synapse adjacency matrices.xlsx`
 
 - `-ing`, `--input_network_graph`
-  - **Description:** A graph: list of strings (tuples) where each is an edge, in the format: `["1 2" "2 3" ...]`
+  - **Description:** A graph: list of strings (tuples) where each is an edge, in the format: `["1 2" "2 3" ...]`. This require the input_type to be set to 'graph'.
   - **Type:** List of Strings
   - **Default:** `["a e", "a d", "b e", "c d", "d a", "d c", "d d", "e a", "e b", "e c", "e f", "f f"]`
   - **Nargs:** `+`
@@ -49,13 +45,12 @@ This page provides an overview of the command-line arguments available for confi
   - **Description:** Run full motif search with motif criteria tests.
   - **Type:** Boolean
   - **Default:** `False`
-  - **Action:** `store_true`
 
 - `-sa`, `--sub_graph_algorithm`
   - **Description:** Sub-graph enumeration algorithm.
   - **Type:** String
   - **Choices:** `['mfinder_i', 'mfinder_ni', 'fanmod', 'triadic_census', 'specific']`
-  - **Default:** `fanmod`
+  - **Default:** `mfinder_i`
 
 - `-k`, `--k`
   - **Description:** The size of sub-graph / motif to search in the enumeration algorithm.
@@ -68,23 +63,20 @@ This page provides an overview of the command-line arguments available for confi
   - **Default:** `1`
 
 - `-uim`, `--use_isomorphic_mapping`
-  - **Description:** Run (pre motif search) isomorphic sub-graphs search.
+  - **Description:** use the (predefined) isomorphic mappings in the enumeration algorithm.
   - **Type:** Boolean
-  - **Default:** `True`
-  - **Action:** `store_true`
 
 - `-asl`, `--allow_self_loops`
   - **Description:** Allow self loops in the (pre motif search) isomorphic sub-graphs search.
   - **Type:** Boolean
   - **Default:** `False`
-  - **Action:** `store_true`
 
 ### Neuronal
 
 - `-st`, `--synapse_threshold`
   - **Description:** Filter neurons with >= # synapses (only in neuron networks files).
   - **Type:** Integer
-  - **Default:** `15`
+  - **Default:** `5`
 
 - `-fsy`, `--filter_syn_type`
   - **Description:** Filter synapse type, supported in durbin and worm_wiring networks.
@@ -99,10 +91,9 @@ This page provides an overview of the command-line arguments available for confi
   - **Default:** `herm`
 
 - `-fnrn`, `--filter_nerve_ring_neurons`
-  - **Description:** Filter the neuronal connectome with only the (180) nerve ring neurons.
+  - **Description:** Filter the neuronal connectome with only the (~180) nerve ring neurons.
   - **Type:** Boolean
   - **Default:** `False`
-  - **Action:** `store_true`
 
 ### Polarity
 
@@ -169,5 +160,3 @@ This page provides an overview of the command-line arguments available for confi
   - **Type:** Boolean
   - **Default:** `False`
   - **Action:** `store_true`
-
-This document provides a detailed overview of each command-line argument available for configuring the network analysis program, allowing users to tailor the behavior of the program according to their specific needs.
