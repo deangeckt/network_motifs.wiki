@@ -20,9 +20,9 @@ Detecting motifs includes the following steps
 Each step is implemented in a different python class (described below), and the logic is glued together inside main.py.
 
 ## Data structures
-The data structures (DS) are the core of the software and later affect the post processing analysis as well. 
+The [[Data structures]] are the core of the software and later affect the post processing analysis as well. 
 
-The software defines the DS either via python Enum or via [Pydantic](https://docs.pydantic.dev/latest/) (an external python famous package), which can be thought of as a ‘class’ without function (like C structure).
+They are defined either via python Enum or via [Pydantic](https://docs.pydantic.dev/latest/) (an external python famous package), which can be thought of as a ‘class’ without function (like C structure).
 
 They are located under /utils/types.py
 
