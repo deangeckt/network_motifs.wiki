@@ -15,7 +15,7 @@ Detecting motifs includes the following steps:
 2. Generate random networks (based on the input network). For each random graph, enumerate the frequency of each subgraph
 3. Test for a statistical significance of each subgraph
 
-![image](https://github.com/user-attachments/assets/c7528a51-6176-43e1-8a15-43dcbdaee187)
+![image](https://github.com/user-attachments/assets/b06ab4a6-ae24-4c5e-9045-4e6aebde2748)
 
 Each step is implemented in a different python class (described below), and the logic is glued together inside main.py.
 
