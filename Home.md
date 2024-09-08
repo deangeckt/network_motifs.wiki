@@ -17,7 +17,7 @@ Detecting motifs includes the following steps
 
 ![image](https://github.com/user-attachments/assets/b06ab4a6-ae24-4c5e-9045-4e6aebde2748)
 
-Each step is implemented in a different python class (described below), and the logic is glued together in main.py.
+Each step is implemented in one of the [[Main Classes]], and the logic is glued together in main.py.
 
 ## Data structures
 The [[Data structures]] are the core of the software and later affect the post processing analysis as well. 
@@ -26,13 +26,14 @@ They are defined either via python Enum or via [Pydantic](https://docs.pydantic.
 
 They are located under /utils/types.py
 
-## Main classes
-The abstract classes are 
+## Isomorphic mappings
+Explain what is this class, what are the mapping files, etc.. what happends when not using it (next section?)
 
-TODO:
-Using iso maps in advance vs not…
-Discuss large k 
-mapping function.
+## Detecting large motifs
+To detect large motifs (i.e.: K>=5) one needs to turn off the use_isomorphic_mapping flag.
+In this case the enumeration algorithm will be notified that the isomorphic mapping is not available. Every time the algorithm will increment the canonical counter of a new subgraph (i.e., the isomorphic counter), it will **find** the canonical id of that subgraph, iterating on the frequency list. (if the isomorphic mapping was available, finding the canonical id is an O(1) operation by searching the dictionary). 
+
+
 
 
 # Network motif post analysis:
