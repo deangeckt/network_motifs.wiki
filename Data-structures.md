@@ -1,6 +1,9 @@
-# Documentation: Data Structures and Classes
+The data structure are the core of the software and later affect the post processing analysis as well. 
 
-This documentation provides an overview of the data structures used for the network detection software.
+They are defined either via python Enum or via [Pydantic](https://docs.pydantic.dev/latest/) (an external python famous package), which can be thought of as a ‘class’ without function (like C structure).
+
+They are located under /utils/types.py
+
 
 ## Enum Classes
 
@@ -19,34 +22,34 @@ Different supported network input formats (each has a different loader
 
 ### `SubGraphAlgoName`
 
-An enumeration of algorithms used for subgraph detection:
+Different implemented algorithms used for subgraph enumeration:
 
 - `specific`: Specific subgraph detection algorithm.
-- `mfinder_induced`: MFinder induced subgraphs.
-- `mfinder_none_induced`: MFinder non-induced subgraphs.
-- `fanmod_esu`: Fanmod ESU algorithm.
-- `triadic_census`: Triadic census algorithm.
+- `mfinder_induced`: MFinder - an induced version, from the [paper.](https://www.science.org/doi/10.1126/science.298.5594.824)
+- `mfinder_none_induced`: MFinder - a non-induced version.
+- `fanmod_esu`: Fanmod ESU algorithm, from the [paper.](https://ieeexplore.ieee.org/document/4015377)
+- `triadic_census`: Triadic census algorithm - a wrapper around [networkx](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.triads.triadic_census.html) Implementation.
 
 ### `RandomGeneratorAlgoName`
 
 An enumeration of random network generation algorithms:
 
-- `markov_chain_switching`: Markov chain switching algorithm.
-- `nerve_ring_markov_chain_switching`: Markov chain switching algorithm for nerve ring networks.
-- `erdos_renyi`: Erdős-Rényi random graph model.
-- `barabasi`: Barabási-Albert scale-free network model.
+- `markov_chain_switching`: Markov chain switching algorithm. R. Kannan, P. Tetali, S. Vempala, Random Struct. Algorithms 14, 293 (1999).
+- `nerve_ring_markov_chain_switching`: This is an anatomical constrained Markov-Chain which allow switches based on the _C.elegans_ nerve-ring distances, based on Zaslaver et al., 2022: "The synaptic organization in the Caenorhabditis elegans neural network suggests significant local compartmentalized computations".
+- `erdos_renyi`: Erdős-Rényi random graph model. with probability p such that the average |E| of all random networks ~= |E| of the original network.  [(Wikipedia)](https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93R%C3%A9nyi_model)
+- `barabasi`: Barabási-Albert model. with m (# of edges to attach) = |E| / |N|. then random direction per edge is chosen. [(Wikipedia)](https://en.wikipedia.org/wiki/Barab%C3%A1si%E2%80%93Albert_model)
 
 ### `MotifType`
 
-An enumeration of different types of motifs:
+A subgraph eventually is classified as either one of the following:
 
-- `motif`: Regular motif.
-- `anti_motif`: Anti-motif.
-- `none`: No motif.
+- `motif`: Significantly more than by chance.
+- `anti_motif`: Significantly less than by chance.
+- `none`: Neither.
 
 ### `MotifName`
 
-An enumeration of specific motif names:
+Some subgraph have meaning names (other than their id representation):
 
 - `self_loop`: Self-loop motif.
 - `mutual_regulation`: Mutual regulation motif.
@@ -63,9 +66,9 @@ An enumeration of specific motif names:
 
 ### `NetworkLoaderArgs`
 
-A Pydantic model that defines the arguments for loading a network:
+A Pydantic model that defines the arguments for loading a network (check [[Arguments]] for more details):
 
-- `synapse_threshold`: Integer threshold for synapses.
+- `synapse_threshold`: Load an edge if the number of synapses is larger or equal to this threshold.
 - `filter_polarity`: Optional list of polarities to filter, default is `['+', '-']`.
 - `filter_prim_nt`: Optional list of primary neurotransmitters or integers to filter, default is `['GABA', 'Glu', 'ACh', 0]`.
 - `filter_syn_type`: Optional type of synapse to filter, default is `'chem'`.
@@ -87,7 +90,7 @@ A Pydantic model defining criteria for motif detection:
 
 A Pydantic model for storing the results of motif criteria evaluation:
 
-- `n_real`: Number of real appearances of the motif (int).
+- `n_real`: Number of real appearances of the (candidate) motif (int).
 - `is_statistically_significant`: Optional boolean indicating statistical significance, default is `False`.
 - `n_rand`: Optional float representing the number of random appearances.
 - `z_score`: Optional float for the z-score.
@@ -104,8 +107,8 @@ A Pydantic model for storing the results of motif criteria evaluation:
 A Pydantic model for polarity frequencies:
 
 - `frequency`: Frequency count (int).
-- `polarity`: List of polarities (list of strings).
-- `sub_graphs`: List of subgraphs (list).
+- `polarity`: The actual polarity, represented as list of strings, e.g.,: ['+', '-']
+- `sub_graphs`: The list of subgraphs that make up the instance of this polarity subgraph.
 
 ### `Motif`
 
@@ -117,19 +120,19 @@ A Pydantic model representing a motif:
 - `role_pattern`: List of role patterns as tuples (list of tuples).
 - `n_real`: Optional number of real appearances (int, default is `0`).
 - `motif_criteria`: Optional `MotifCriteriaResults`.
-- `random_network_samples`: Optional list of integers representing random network samples (list of ints).
-- `sub_graphs`: Optional list of subgraph appearances in tuple-edge format (list of tuples).
-- `node_roles`: Optional dictionary of node roles and frequencies (dict).
-- `node_appearances`: Optional dictionary of node appearances (dict).
-- `polarity_motifs`: Optional list of related motifs (list of `Motif`).
-- `polarity`: Optional list of polarities (list of strings).
+- `random_network_samples`: Optional number of appearances of this motif in the random networks.
+- `sub_graphs`: Optional list of all the isomorphic sub graphs appearances, in a tuple-edge format: (s,t,polarity).
+- `node_roles`: Optional dictionary of node roles and frequencies (dict of dicts, key=role. value = dict where keys are node name and value are their freq).
+- `node_appearances`: Optional dictionary of node appearances (a sorted dict of the nodes that appear in this motif where the key is either a neuron name or node id).
+- `polarity_motifs`: Optional list of polarity motifs (list of `Motif`).
+- `polarity`: Optional the polarity of this motif, in case it is a polarity motif belonging to another (recursively).
 
 ### `SubGraphSearchResult`
 
-A Pydantic model for the result of a subgraph search:
+A Pydantic model for the result of a the subgraph enumeration search:
 
-- `fsl`: Dictionary of frequent subgraph lists (dict).
-- `fsl_fully_mapped`: Same frequent subgraph lists with fully mapped subgraphs (dict).
+- `fsl`: Dictionary of frequent subgraph lists (dict where the key is the motif id, and the value is the frequency).
+- `fsl_fully_mapped`: Same fsl but the values are the list of subgraphs. 
 
 ### `LargeSubGraphSearchResult`
 
@@ -142,11 +145,11 @@ An extension of `SubGraphSearchResult` with additional attributes:
 A TypedDict representing the binary file for search results:
 
 - `args`: `Namespace` containing arguments.
-- `motifs`: Dictionary of motifs (dict).
+- `motifs`: Dictionary of `Motif`.
 
 ### `NetworkBinaryFile`
 
-A TypedDict representing the binary file for network data:
+A TypedDict representing a binary file to save a custom network:
 
 - `graph`: `DiGraph` representing the network.
 - `participating_nodes`: Set of participating nodes.
