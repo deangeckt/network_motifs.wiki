@@ -7,7 +7,7 @@ motif_search_main.py —help
 One can also run the software via a python IDE such as [pycharm](https://www.jetbrains.com/pycharm/), or via a script (example is located under /scripts) for an automated process (e.g.; run on the same network with a different synapse threshold values in a loop fashion).
 In any case, it is **mandatory** to run from the **root** folder.
 
-The output of the software depends on the [[Arguments]]. Most commonly would be to store the results in a bin result file for later analysis. In any case, the software will print out logs describing the: input network’s properties (#nodes, #edges, #degrees, etc…), the motif-criteria parameters, the enumeration and randomizer algorithms used, and finally the motif table. 
+The output of the software depends on the [[Arguments]]. Most commonly would be to store the results in a **binary** result file for later analysis. In any case, the software will print out logs describing the: input network’s properties (#nodes, #edges, #degrees, etc…), the motif-criteria parameters, the enumeration and randomizer algorithms used, and finally the motif table. 
 Note that all logs can be extracted via the binary file at any time.
 
 Detecting motifs includes the following steps
@@ -19,12 +19,7 @@ Detecting motifs includes the following steps
 
 Each step is implemented in one of the [[Main Classes]], and the logic is glued together in main.py.
 
-## Data structures
-The [[Data structures]] are the core of the software and later affect the post processing analysis as well. 
-
-They are defined either via python Enum or via [Pydantic](https://docs.pydantic.dev/latest/) (an external python famous package), which can be thought of as a ‘class’ without function (like C structure).
-
-They are located under /utils/types.py
+All parts of the software (as well as later analysis) use common [[Data structures]], these are the core parts of the software and help explain what is later saved in the binary result files.
 
 ## Isomorphic mappings
 Explain what is this class, what are the mapping files, etc.. what happends when not using it (next section?)
