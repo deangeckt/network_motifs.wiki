@@ -12,13 +12,13 @@ They are located under /utils/types.py
 Different supported network input formats (each has a different loader 
  under /networks/loaders/)
 
-- `simple_adj_txt`: Simple adjacency matrix in text format. Each line contains (v1, v2, w),  where v1 -> v2, and w is ignored
-- `worm_wiring_xlsx`: _C.elegans_ connectomes from [wormwiring](https://wormwiring.org/pages/adjacency.html)
-- `polarity_xlsx`: _C.elegans_ connectomes with polarity data in Excel format , from the [paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1007974)
+- `simple_adj_txt`: Simple adjacency matrix in text format. Each line contains (v1, v2, w),  where v1 -> v2, and w is ignored.
+- `worm_wiring_xlsx`: _C.elegans_ connectomes from [wormwiring](https://wormwiring.org/pages/adjacency.html).
+- `polarity_xlsx`: _C.elegans_ connectomes with polarity data in Excel format , from the [paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1007974).
 - `durbin_txt`: _C.elegans_ connectomes from [_Durbin_](https://www.wormatlas.org/neuronalwiring.html) in a text format.
-- `multilayer`: _C.elegans_ multilayer connectomes from the [paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005283)
-- `graph`: General graph (list of strings (tuples) where each is an edge. in the format: ["1 2" "2 3" ...])
-- `binary_network`: Binary network file format (saved by this software)
+- `multilayer`: _C.elegans_ multilayer connectomes from the [paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005283).
+- `graph`: General graph (list of strings (tuples) where each is an edge. in the format: ["1 2" "2 3" ...]).
+- `binary_network`: Binary network file format (saved by this software).
 
 ### `SubGraphAlgoName`
 
@@ -27,7 +27,7 @@ Different implemented algorithms used for subgraph enumeration:
 - `specific`: Specific subgraph detection algorithm.
 - `mfinder_induced`: MFinder - an induced version, from the [paper.](https://www.science.org/doi/10.1126/science.298.5594.824)
 - `mfinder_none_induced`: MFinder - a non-induced version.
-- `fanmod_esu`: Fanmod ESU algorithm, from the [paper.](https://ieeexplore.ieee.org/document/4015377)
+- `fanmod_esu`: Fanmod ESU algorithm, from the [paper](https://ieeexplore.ieee.org/document/4015377).
 - `triadic_census`: Triadic census algorithm - a wrapper around [networkx](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.triads.triadic_census.html) Implementation.
 
 ### `RandomGeneratorAlgoName`
@@ -36,8 +36,8 @@ An enumeration of random network generation algorithms:
 
 - `markov_chain_switching`: Markov chain switching algorithm. R. Kannan, P. Tetali, S. Vempala, Random Struct. Algorithms 14, 293 (1999).
 - `nerve_ring_markov_chain_switching`: This is an anatomical constrained Markov-Chain which allow switches based on the _C.elegans_ nerve-ring distances, based on Zaslaver et al., 2022: "The synaptic organization in the Caenorhabditis elegans neural network suggests significant local compartmentalized computations".
-- `erdos_renyi`: Erdős-Rényi random graph model. with probability p such that the average |E| of all random networks ~= |E| of the original network.  [(Wikipedia)](https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93R%C3%A9nyi_model)
-- `barabasi`: Barabási-Albert model. with m (# of edges to attach) = |E| / |N|. then random direction per edge is chosen. [(Wikipedia)](https://en.wikipedia.org/wiki/Barab%C3%A1si%E2%80%93Albert_model)
+- `erdos_renyi`: Erdős-Rényi random graph model. with probability p such that the average |E| of all random networks ~= |E| of the original network [(Wikipedia)](https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93R%C3%A9nyi_model).
+- `barabasi`: Barabási-Albert model. with m (# of edges to attach) = |E| / |N|. then random direction per edge is chosen [(Wikipedia)](https://en.wikipedia.org/wiki/Barab%C3%A1si%E2%80%93Albert_model).
 
 ### `MotifType`
 
@@ -107,7 +107,7 @@ A Pydantic model for storing the results of motif criteria evaluation:
 A Pydantic model for polarity frequencies:
 
 - `frequency`: Frequency count (int).
-- `polarity`: The actual polarity, represented as list of strings, e.g.,: ['+', '-']
+- `polarity`: The actual polarity, represented as list of strings, e.g.,: ['+', '-'].
 - `sub_graphs`: The list of subgraphs that make up the instance of this polarity subgraph.
 
 ### `Motif`
