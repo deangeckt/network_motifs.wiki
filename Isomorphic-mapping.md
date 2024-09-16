@@ -3,6 +3,9 @@ Two graphs G = (V,E) and H = (V′,E′) are said to be isomorphic if there exis
 
 For example, the following two graphs are isomorphic with the The isomorphism (mapping):
 a => B, b => A, c => C.
+
+The above graph's id is `38` and the bottom is `44`.
+
 ![image](https://github.com/user-attachments/assets/b59c52e0-e606-49b2-a1cb-0edc8f59f5e5)
 
 ## Subgraph id
@@ -10,20 +13,31 @@ We represent each graph’s id with a unique numeric value that stems from its o
 Since we store only 1’s and 0’s (either the edge exists or it doesn’t) in the adjacency matrix, we use it to gain a binary number, by flattening the matrix (row after row).
 The decimal value of this binary number is the unique graph id. 
 
-For example:
-![Matrix](https://latex.codecogs.com/svg.latex?\begin{bmatrix}0%20&%201%20&%201%5C%200%20&%200%20&%201%5C%200%20&%200%20&%200%5C%0A\end{bmatrix})
-The binary number is `011001000`, which is `38` in decimal.
-
-
-For example:
+For example: the following matrix
 
 $$
 \begin{bmatrix}
-0 & 1 & 1 \\
+0 & 1 & 1 \\ 
 0 & 0 & 1 \\
 0 & 0 & 0
 \end{bmatrix}
 $$
 
-The binary number is 011001000 which is in turn 38 in decimal. 
+has a flatten number `011001000`, flip (read from right-to-left) it to get the binary number: `000100110` which is `38` in decimal.
+
+## Data structure
+The Isomorphic mappings we use, are a structural representation of isomorphic graphs.
+
+We use 2 dictionaries. The first contains ids as keys, and each value is the list of isomorphic ids to that key. The key is chosen to be the smallest id of that set of isomorphic graphs (there can be more than 2).
+The second dictionary is a simple key-value pair, where the key is some graph id, and the value is the smallest id of its isomorphic set.
+
+For instance, there are 6 isomorphic subgraphs of graph 38 above. In the first dictionary, for the key 38, the list would be: `[38, 44, 104, 134, 194, 200]`. 
+In the second dictionary, for each id in this list (acting as key), the value is 38.
+
+
+
+
+
+
+
 
