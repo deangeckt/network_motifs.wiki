@@ -46,15 +46,23 @@ For each id we build the graph (using _[networkx](https://networkx.org/)_ librar
 The process causes that the **representative** ids are the **smallest** ids of each group. 
 To check for isomorphism we use networkx `is_isomorphic` implementation. 
 
-This algorithem is **not scaleable for k=5**, and is exponentially long, thus we only $K<5$ mappings,
+This algorithem is **not scaleable for $k>=5$**, and is exponentially long, thus we only have $K<5$ mappings.
 Feel free to contact us if you have a suggestion 🙂
 
 ## Detecting large motifs
-To detect large motifs (i.e.: $K>=5$) one needs to turn off the `use_isomorphic_mapping` flag, in [[Arguments]].
+To detect large motifs (i.e.: $K>=5$) one needs to turn off the `use_isomorphic_mapping` flag, described in [[Arguments]].
 
+There is a conceptual issue when we don’t use isomorphic mappings: we might miss some possible isomorphic subgraphs; while using the mappings **guarantee** to encounter all possible subgraphs (since it was created in such a way that it covered all  $$2^{k^2}$$ possible matrixes), without the mappings we encounter only subgraphs found (by the enumeration algorithm) in the actual input network.
 
+This causes us to potentially miss some anti-motifs: the _main_ process creates a list of `Motifs` with the enumeration results (the frequently subgraph list). Given an available isomorphic mappings, it can traverse all possible unique isomorphic subgraphs (13 options for $K=3$, unknown amount for $k>5$) and populate the found motifs accordingly, some will have positive number of appearances and some won’t appear (i.e., 0). 
+However, when the isomorphic mappings isn’t available, we can’t traverse it to populate motifs, instead we traverse the enumeration results directly, and populate only **found** motifs, i.e., those with $>0$ appearances, thus we are losing information about potential anti-motifs. 
 
-There are 2 issues we solve via two different moudles:
+There are 2 technical issues we solve via two different modules:
+1. The enumeration algorithm needs to work without the mappings. To do that, everytime it encounters a new subgraph (during its enumeration), it needs to **find** the canonical id on its own, thus it is doing the same process that the generation algorithm did: traversing and searching previously found representative graphs.
+If the isomorphic mappings were available, finding the canonical id is an O(1) operation by searching the dictionary. 
+
+2. The main process 
+
 
 
 
