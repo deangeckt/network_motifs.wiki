@@ -22,14 +22,6 @@ Each step is implemented in one of the [[Main Classes]], and the logic is glued 
 All parts of the software (as well as later analysis) use common [[Data structures]], these are the core parts of the software and help explain what is later saved in the binary result files.
 
 
-## Detecting large motifs
-To detect large motifs (i.e.: K>=5) one needs to turn off the use_isomorphic_mapping flag.
-In this case the enumeration algorithm will be notified that the isomorphic mapping is not available. Every time the algorithm will increment the canonical counter of a new subgraph (i.e., the isomorphic counter), it will **find** the canonical id of that subgraph, iterating on the frequency list. 
-
-If the isomorphic mapping was available, finding the canonical id is an O(1) operation by searching the dictionary. 
-Why not use isomorphic mapping all the time? In short: the process of creating these mappings is exponentially long and described in [[Isomorphic mapping]].
-
-
 # Network motif post analysis:
 These utilities are mostly jupyter notebook (python code) located under /post-motif-analysis folder.
 They require a binary output file(s) to work:
