@@ -46,7 +46,7 @@ For each id we build the graph (using _[networkx](https://networkx.org/)_ librar
 The process causes that the **representative** ids are the **smallest** ids of each group. 
 To check for isomorphism we use networkx `is_isomorphic` implementation. 
 
-This algorithem is **not scaleable for $k>=5$**, and is exponentially long, thus we only have $K<5$ mappings.
+This algorithem is **not scaleable for $k>=5$**, and is exponentially long, thus we only have $k<5$ mappings.
 Feel free to contact us if you have a suggestion 🙂
 
 ## Detecting large motifs
