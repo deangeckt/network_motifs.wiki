@@ -23,7 +23,7 @@ $$
 \end{bmatrix}
 $$
 
-has a flatten number `011001000`, flip (read from right-to-left) it to get the binary number: `000100110` which is `38` in decimal.
+has the flatten number `011001000`, flip (read from right-to-left) it to get the binary number: `000100110` which is `38` in decimal.
 
 ## Data structure
 The Isomorphic mappings we use, are a structural representation of isomorphic graphs.
@@ -34,9 +34,20 @@ The second dictionary is a simple key-value pair, where the key is some graph id
 For instance, there are 6 isomorphic subgraphs of graph 38 above. In the first dictionary, for the key 38, the list would be: `[38, 44, 104, 134, 194, 200]`. 
 In the second dictionary, for each id in this list (acting as key), the value is 38.
 
+We use these mappings in the enumeration algorithm when counting the appearances of subgraphs, as described in [[Main classes]].
 
+## Generate mappings
+Since these mappings are generic we generate them in advance, i.e., before we run a network-motif detection, and save the results in a binary format.
+Both the generation and (later) loading of these binary files are all done via a single class: `IsomorphicMotifMatch` which is located under /isomorphic/isomorhpic.py.
 
+We use a straight-forward algorithm to generate the mappings:
+We iterate over $$2^{k^2}$$ possible graph ids (imagine `k=3`, there are 9 cells in the matrix, thus  $$2^{9}$$ binary numbers).
+For each id we build the graph (using _[networkx](https://networkx.org/)_ library), and ignore unconnected graphs. Next, for each valid subgraph, we check if it's isomorphic to any previously found representative graph. If an isomorphic match is found, we add that subgraph to the group (appending to the list). If not we create a new group such that the representative is this current subgraph. 
+The process causes that the **representative** ids are the **smallest** ids of each group. 
+To check for isomorphism we use networkx `is_isomorphic` implementation. 
 
+This algorithem is **not scaleable for k=5**, thus we only have k=3 and k=4 mappings,
+Feel free to contact us if you have a suggestion 🙂
 
 
 
