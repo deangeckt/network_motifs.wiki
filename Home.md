@@ -21,6 +21,7 @@ Each step is implemented in one of the [[Main Classes]], and the logic is glued 
 
 All parts of the software (as well as later analysis) use common [[Data structures]], these are the core parts of the software and help explain what is later saved in the binary result files.
 
+To detect `larger-than-3` motifs refer to [[Isomorphic mapping]].
 
 # Network motif post analysis:
 These utilities are mostly jupyter notebook (python code) located under /post-motif-analysis folder.
