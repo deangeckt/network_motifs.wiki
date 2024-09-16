@@ -1,4 +1,4 @@
-## Definition:
+## Definition
 Two graphs G = (V,E) and H = (V′,E′) are said to be isomorphic if there exists a bijective function f between V and V′ such that for each edge (u,v) ∈ E there exist an edge (f(u), f(v)) ∈ E′.
 
 For example, the following two graphs are isomorphic with the The isomorphism (mapping):
@@ -9,7 +9,7 @@ The above graph's id is `38` and the bottom is `44`.
 ![image](https://github.com/user-attachments/assets/b59c52e0-e606-49b2-a1cb-0edc8f59f5e5)
 
 ## Subgraph id
-We represent each graph’s id with a unique numeric value that stems from its own adjacency matrix.
+We represent each graph’s id with a unique numeric value, sometimes called the **canonical** id, and stems from its own adjacency matrix.
 Since we store only 1’s and 0’s (either the edge exists or it doesn’t) in the adjacency matrix, we use it to gain a binary number, by flattening the matrix (row after row).
 The decimal value of this binary number is the unique graph id. 
 
@@ -46,8 +46,16 @@ For each id we build the graph (using _[networkx](https://networkx.org/)_ librar
 The process causes that the **representative** ids are the **smallest** ids of each group. 
 To check for isomorphism we use networkx `is_isomorphic` implementation. 
 
-This algorithem is **not scaleable for k=5**, thus we only have k=3 and k=4 mappings,
+This algorithem is **not scaleable for k=5**, and is exponentially long, thus we only $K<5$ mappings,
 Feel free to contact us if you have a suggestion 🙂
+
+## Detecting large motifs
+To detect large motifs (i.e.: $K>=5$) one needs to turn off the `use_isomorphic_mapping` flag, in [[Arguments]].
+
+
+
+There are 2 issues we solve via two different moudles:
+
 
 
 
