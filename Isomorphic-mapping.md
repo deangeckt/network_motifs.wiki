@@ -57,7 +57,7 @@ To detect large motifs (i.e.: $K>=5$) one needs to turn off the `use_isomorphic_
 
 There is a conceptual issue when we don’t use isomorphic mappings: we might miss some possible isomorphic subgraphs; while using the mappings **guarantee** to encounter all possible subgraphs (since it was created in such a way that it covered all $$2^{k^2}$$ possible matrixes), without the mappings we encounter only subgraphs found (by the enumeration algorithm) in the actual input network.
 
-This causes us to potentially miss some anti-motifs: the _main_ process creates a list of `Motifs` with the enumeration results (the frequently subgraph list). Given an available isomorphic mappings, it can traverse all possible unique isomorphic subgraphs (13 options for $K=3$, unknown amount for $k>5$) and populate the found motifs accordingly, some will have positive number of appearances and some won’t appear (i.e., 0). 
+This causes us to potentially miss some anti-motifs: the _main_ process creates a list of `Motifs` with the enumeration results (the frequently subgraph list). Given an available isomorphic mappings, it can traverse all possible unique isomorphic subgraphs (13 options for $k=3$, unknown amount for $k>5$) and populate the found motifs accordingly, some will have positive number of appearances and some won’t appear (i.e., 0). 
 However, when the isomorphic mappings isn’t available, we can’t traverse it to populate motifs, instead we traverse the enumeration results directly, and populate only **found** motifs, i.e., those with $>0$ appearances, thus we are losing information about potential anti-motifs. 
 
 Two technical problems (which we solve) arise when mapping is not used:
@@ -81,8 +81,9 @@ Let’s look at an example with 2 polarity attributes: + and -. In the image bel
 
 ![image](https://github.com/user-attachments/assets/e99cdf31-673b-4dd3-8981-06eecadffb48)
 
-
-
+Note that the isomorhpic mappings are **mandatory** for polarity networks, thus 'large-polarity-motifs' are not supported!
+The situation is even worse, creating the isomorphic mappings has exponential runtime, adding polarity to the party makes it even slower! The number of attributes also has as effect on runtime ($$a^{|E|}$$), thus we couldn’t even create mappings for $k=4$ and $a=3$ (i.e., with complex synapses). 
+However, we do have mappings for $k=3$ with both $a=3,4$ and $k=4$ with $a=3$.
 
 
 
