@@ -39,6 +39,7 @@ We use these mappings in the enumeration algorithm when counting the appearances
 ## Generate mappings
 Since these mappings are generic we generate them in advance, i.e., before we run a network-motif detection, and save the results in a binary format.
 Both the generation and (later) loading of these binary files are all done via a single class: `IsomorphicMotifMatch` which is located under /isomorphic/isomorhpic.py.
+The binary files are located under /isomorphic/mapping and are loaded automatically by the software according to the [[Arguments]] chosen in runtime. 
 
 We use a straight-forward algorithm to generate the mappings:
 We iterate over $$2^{k^2}$$ possible graph ids (imagine `k=3`, there are 9 cells in the matrix, thus  $$2^{9}$$ binary numbers).
@@ -49,12 +50,12 @@ To check for isomorphism we use networkx `is_isomorphic` implementation.
 This algorithem is **not scaleable for $k>=5$**, and is exponentially long, thus we only have $k<5$ mappings.
 Feel free to contact us if you have a suggestion 🙂
 
-In case of creating and saving new mappings (i.e., new binary files), make sure to run from the root folder the repo.# 
+In case of creating and saving new mappings (i.e., new binary files), make sure to run from the root folder the repo.
 
 ## Detecting large motifs
 To detect large motifs (i.e.: $K>=5$) one needs to turn off the `use_isomorphic_mapping` flag, described in [[Arguments]].
 
-There is a conceptual issue when we don’t use isomorphic mappings: we might miss some possible isomorphic subgraphs; while using the mappings **guarantee** to encounter all possible subgraphs (since it was created in such a way that it covered all  $$2^{k^2}$$ possible matrixes), without the mappings we encounter only subgraphs found (by the enumeration algorithm) in the actual input network.
+There is a conceptual issue when we don’t use isomorphic mappings: we might miss some possible isomorphic subgraphs; while using the mappings **guarantee** to encounter all possible subgraphs (since it was created in such a way that it covered all $$2^{k^2}$$ possible matrixes), without the mappings we encounter only subgraphs found (by the enumeration algorithm) in the actual input network.
 
 This causes us to potentially miss some anti-motifs: the _main_ process creates a list of `Motifs` with the enumeration results (the frequently subgraph list). Given an available isomorphic mappings, it can traverse all possible unique isomorphic subgraphs (13 options for $K=3$, unknown amount for $k>5$) and populate the found motifs accordingly, some will have positive number of appearances and some won’t appear (i.e., 0). 
 However, when the isomorphic mappings isn’t available, we can’t traverse it to populate motifs, instead we traverse the enumeration results directly, and populate only **found** motifs, i.e., those with $>0$ appearances, thus we are losing information about potential anti-motifs. 
@@ -69,6 +70,17 @@ If X was found in the input network, but wasn’t found in one of the random net
 
 
 ## Polarity motifs
+Polarity motifs are subgraphs with additional information on the edges. In the nervous system it represents `excitatory` and `inhibitory` synapses. Even a `complex` synapse exists: it has both excitatory and inhibitory function ([paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1007974)).
+In terms of the graph itself, this means an attribute over the edges, we use `+` for excitatory, `-` for inhibitory and `c` for complex.
+This means the isomorphic mappings could be extended to include these polarity attributes over the edges, and indeed we have different binary mapping files for polarity (we support $k<=4$).
+
+Technically, we first create all polarity options (using `itertools.product`) of a given subgraph: there are $$a^{|E|}$$, where a is the number of attributes (either 2 for `+` and `-` or 3 when adding `c` edges), and |E| is the number of edges of that subgraph.  
+Then, we use the predefined isomorphic mapping to merge polarity subgraphs which are isomorphic to each other.
+
+Let’s look at an example with 2 polarity attributes: + and -. In the image below, subgraph `6` (fan-out) starts with 4 different polarity subgraphs ($$2^{2}$$): `[+,+, +,-, -,+, -,-]` which are later merged to 3, since `+,-` and `-,+` are isomorphic. 
+
+![image](https://github.com/user-attachments/assets/e99cdf31-673b-4dd3-8981-06eecadffb48)
+
 
 
 
