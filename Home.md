@@ -23,6 +23,6 @@ All parts of the software (as well as later analysis) use common [[Data structur
 
 To detect `larger-than-3` motifs refer to [[Isomorphic mapping]].
 
-# Network motif post analysis:
+# Network motif post analysis
 These utilities are mostly jupyter notebook (python code) located under /post-motif-analysis folder.
-They require a binary output file(s) to work:
+They require a binary output file(s) to work.
