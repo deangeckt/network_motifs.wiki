@@ -49,6 +49,8 @@ To check for isomorphism we use networkx `is_isomorphic` implementation.
 This algorithem is **not scaleable for $k>=5$**, and is exponentially long, thus we only have $k<5$ mappings.
 Feel free to contact us if you have a suggestion 🙂
 
+In case of creating and saving new mappings (i.e., new binary files), make sure to run from the root folder the repo.# 
+
 ## Detecting large motifs
 To detect large motifs (i.e.: $K>=5$) one needs to turn off the `use_isomorphic_mapping` flag, described in [[Arguments]].
 
@@ -57,11 +59,16 @@ There is a conceptual issue when we don’t use isomorphic mappings: we might mi
 This causes us to potentially miss some anti-motifs: the _main_ process creates a list of `Motifs` with the enumeration results (the frequently subgraph list). Given an available isomorphic mappings, it can traverse all possible unique isomorphic subgraphs (13 options for $K=3$, unknown amount for $k>5$) and populate the found motifs accordingly, some will have positive number of appearances and some won’t appear (i.e., 0). 
 However, when the isomorphic mappings isn’t available, we can’t traverse it to populate motifs, instead we traverse the enumeration results directly, and populate only **found** motifs, i.e., those with $>0$ appearances, thus we are losing information about potential anti-motifs. 
 
-There are 2 technical issues we solve via two different modules:
+Two technical problems (which we solve) arise when mapping is not used:
 1. The enumeration algorithm needs to work without the mappings. To do that, everytime it encounters a new subgraph (during its enumeration), it needs to **find** the canonical id on its own, thus it is doing the same process that the generation algorithm did: traversing and searching previously found representative graphs.
 If the isomorphic mappings were available, finding the canonical id is an O(1) operation by searching the dictionary. 
 
-2. The main process 
+2. In order to calculate the significance of a candidate motif, i.e., to test whether the number of appearances of that subgraph is greater than chance, we need to **fix** the number of samples of each subgraph in the random networks.
+Let’s Imagine that subgraph X has an isomorphic subgraph Y, and let’s assume X is the canonical id (i.e., the smallest number of that same group).
+If X was found in the input network, but wasn’t found in one of the random networks, instead Y was found there. Now, because we didn’t use the isomorphic mappings, we don’t know that Y is isomorphic to X (X doesn’t exist in the enumeration of that one random network). To fix that, the `isomorphic.py` has a utility function (`match_two_fsl_id_lists`) that matches two lists of subgraphs’ id and finds the correct mappings. In terms of runtime, note that this function doesn’t need to run O($$2^{k^2}$$), but only on the actual amount of unique subgraphs found. 
+
+
+## Polarity motifs
 
 
 
