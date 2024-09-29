@@ -38,7 +38,8 @@ The important notebooks are:
 
 ##### Motif analysis utilities:
 
-###### `def get_motif_sub_graphs(motif: Motif, node = '', role = '', draw=True, log=True)`
+###### get_motif_sub_graphs
+`def get_motif_sub_graphs(motif: Motif, node = '', role = '', draw=True, log=True)`
 This function returns and prints the full sub graphs list i.e., the occurrences or appearances consisting of that motif. 
 `node` and `role` parameters are by default empty strings, i.e., not used, but if they are given it will **filter** for sub graphs where node `node` is in role `role`.
 Example:
@@ -58,7 +59,8 @@ Node "RIMR" as role "c" - sub graphs in Motif 74:
  {'b': 'LUAL', 'a': 'AVAL', 'c': 'RIMR'}]
 ```
 
-###### `def get_isolated_motif_sub_graphs(sub_graphs: list[dict], rank_by: str):`
+###### get_isolated_motif_sub_graphs
+`def get_isolated_motif_sub_graphs(sub_graphs: list[dict], rank_by: str):`
 This function receives a list of sub graphs (output from previous method) and rank it by several available methods. `rank_by` can be: 'degree', 'in-degree', 'out-degree', 'cc' (clustering coefficient).
 
 Example:
@@ -76,7 +78,8 @@ Example:
 ```
 
 
-###### `def scatter_motifs(motifs_, w_graph=False):`
+###### scatter_motifs
+`def scatter_motifs(motifs_, w_graph=False):`
 This function plots the network motif results such that the Z scores are on the Y-Axis and the N_real (number of appearances of each motif in the real network) is on the X-axis. 
 The `w_graph` bool parameter indicates whether or not to draw the actual circle above the scattered dot. 
 
@@ -84,14 +87,16 @@ Example:
 
 ![image](https://github.com/user-attachments/assets/c29c8594-4330-42cb-b6e0-a2b9c1630f1e)
 
-###### `def plot_motif_roles(motif: Motif, top=5):` This function plots a sorted bar plot for each of the roles in the given motif. Each such plot is sorted by the appearances of the neurons belonging to that role. 
+###### plot_motif_roles
+`def plot_motif_roles(motif: Motif, top=5):` This function plots a sorted bar plot for each of the roles in the given motif. Each such plot is sorted by the appearances of the neurons belonging to that role. 
 
 Example: 
 
 ![image](https://github.com/user-attachments/assets/b6447965-2a47-4764-974f-c1a570822729)
 
 
-###### `def draw_sub_graph(network: Network, neurons: list[str], full_pol=True, center=None):` This function draws the **induced subgraph** of a given list of neurons (in a list of string format) of the given network. For polarity network the bool flag `full_pol` controls whether or not 
+###### draw_sub_graph
+`def draw_sub_graph(network: Network, neurons: list[str], full_pol=True, center=None):` This function draws the **induced subgraph** of a given list of neurons (in a list of string format) of the given network. For polarity network the bool flag `full_pol` controls whether or not 
 To display the full neurotransmitter or just the sign (i.e., +,- or c for complex). 
 `center` could be one of neuron given in the list, it will change the layout such that this neuron is in the center.
 
@@ -102,7 +107,8 @@ Example
 ![image](https://github.com/user-attachments/assets/a26daf91-869a-49e3-8d50-6e87d0da6d48)
 
 
-###### `def draw_neighbors(network: Network, neuron: str, n_type: str, full_pol=True):`
+###### draw_neighbors
+`def draw_neighbors(network: Network, neuron: str, n_type: str, full_pol=True):`
 Similar to the above, this function will draw an induced subgraph of the neighbors of the given `neuron`. `n_type` can be either ‘in’, ‘out’ or `both` in order to choose neurons with incoming / outgoing (or both) edges to `neuron`.
 And `full_pol` as described in `draw_sub_graph`.
 
