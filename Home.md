@@ -24,5 +24,11 @@ All parts of the software (as well as later analysis) use common [[Data structur
 To detect `larger-than-3` motifs refer to [[Isomorphic mapping]].
 
 # Network motif post analysis
-These utilities are mostly jupyter notebook (python code) located under /post-motif-analysis folder.
+These utilities are mostly jupyter notebooks located under the /post-motif-analysis folder.
 They require a binary output file(s) to work.
+
+The important notebooks are:
+* `motif_analysis.ipynb` analyzes motifs in a **single** network using a variety of utilities (described below).
+* `Multiple_network_motif_comparison.ipynb` compares multiple networks’ motifs  ($k=3$) and plots their Z scores in a variety of manners such as normalized and discretized.
+* `network_properties.ipynb` focuses on a network regardless of its motifs, it can plot the network distribution as well as other basic network properties. 
+* `2_network_motif_comparison.ipynb` specifically compares two networks’ motifs Z scores against each other.
