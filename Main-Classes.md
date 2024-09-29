@@ -14,8 +14,23 @@ To create a new enumeration algorithm one should create a new python class, inhe
 Lastly, you need to add a new option to `--sub_graph_algorithm` argument, also in main.py.
 
 
+The algorithms we have already implemented are described fully in [[Data-structures]], with links to relevant sources, papers, etc. 
+
+
 ## Randomizer
-The randomizer is in charge of the ...
+
+The Randomizer is in charge of generating random networks based on a given input. 
+It is also implemented as an abstract class: `NetworkRandomizer`.
+Its constructor has a single input - the input `Network`, and has only a single abstract method: `generate`, which receives the number of networks it has to generate, and returns a list of `DiGraph`, which is a raw **networkx** type.
+
+The `NetworkRandomizer` and its implementations are located under /random_networks and described fully in [[Data-structures]].
+
+Similarly to the Enumerator class, in order to create new randomizer logics one need to create a new python class and inherit `NetworkRandomizer` and implement `generate`. 
+
+Next you have to extend types.py with a new `RandomGeneratorAlgoName` and add a new option to argument (in main.py) `--randomizer`.
+
+Note that this class does not enumerate the subgraphs of each generated graph, main.py handles this logic and sends the generated networks to the enumerator chosen via the arguments.  
+
 
 ## Statistical significance
 This class is in charge
