@@ -1,5 +1,3 @@
-The main classes
-
 ## Enumerator
 The enumerator is in charge of enumerating (counting) all subgraphs of a given network (it could be the input network or a random network).
 
