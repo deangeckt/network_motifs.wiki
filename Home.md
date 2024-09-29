@@ -5,6 +5,8 @@ The main python entry is motif_search_main.py (will refer to as _main.py_) which
 motif_search_main.py —help                    					
 ```
 
+Refer to the [Readme](https://github.com/deangeckt/network_motifs#usage) for more usage deatails.
+
 One can also run the software via a python IDE such as [pycharm](https://www.jetbrains.com/pycharm/), or via a script (example is located under /scripts) for an automated process (e.g.; run on the same network with a different synapse threshold values in a loop fashion).
 In any case, it is **mandatory** to run from the **root** folder.
 
