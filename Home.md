@@ -35,3 +35,68 @@ The important notebooks are:
 * `Multiple_network_motif_comparison.ipynb` compares multiple networks’ motifs  ($k=3$) and plots their Z scores in a variety of manners such as normalized and discretized.
 * `network_properties.ipynb` focuses on a network regardless of its motifs, it can plot the network distribution as well as other basic network properties. 
 * `2_network_motif_comparison.ipynb` specifically compares two networks’ motifs Z scores against each other.
+
+Motif analysis utilities:
+
+* `def get_motif_sub_graphs(motif: Motif, node = '', role = '', draw=True, log=True)`
+This function returns and prints the full sub graphs list i.e., the occurrences or appearances consisting of that motif. 
+`node` and `role` parameters are by default empty strings, i.e., not used, but if they are given it will **filter** for sub graphs where node `node` is in role `role`.
+Example:
+```
+get_motif_sub_graphs(m, log=False, node='RIMR', role='c')
+```
+```
+Node "RIMR" as role "c" - sub graphs in Motif 74:
+
+[{'a': 'SMDDL', 'b': 'RIAL', 'c': 'RIMR'},
+ {'a': 'RMDL', 'b': 'RIAL', 'c': 'RIMR'},
+ {'c': 'RIMR', 'a': 'SMDDR', 'b': 'RIAL'},
+ {'a': 'RMDR', 'b': 'RIAL', 'c': 'RIMR'},
+ {'a': 'SMDDL', 'b': 'RIAR', 'c': 'RIMR'},
+ {'a': 'RMDL', 'b': 'RIAR', 'c': 'RIMR'},
+ {'a': 'RMDR', 'b': 'RIAR', 'c': 'RIMR'},
+ {'b': 'LUAL', 'a': 'AVAL', 'c': 'RIMR'}]
+```
+
+* `def get_isolated_motif_sub_graphs(sub_graphs: list[dict], rank_by: str):`
+This function receives a list of sub graphs (output from previous method) and rank it by several available methods. `rank_by` can be: 'degree', 'in-degree', 'out-degree', 'cc' (clustering coefficient).
+
+Example:
+```get_isolated_motif_sub_graphs(subgraphs, 'degree')```
+```
+[(8.666666666666666, {'b': 'AVJR', 'c': 'AVDR', 'a': 'ADLL'}),
+ (10.0, {'b': 'FLPL', 'c': 'AVDR', 'a': 'FLPR'}),
+ (11.666666666666666, {'b': 'AVAR', 'c': 'AVDR', 'a': 'PQR'}),
+ (12.0, {'a': 'LUAL', 'b': 'AVAR', 'c': 'AVDR'}),
+ (12.333333333333334, {'a': 'PHBR', 'b': 'AVAR', 'c': 'AVDR'}),
+ (12.333333333333334, {'b': 'AVAR', 'c': 'AVDR', 'a': 'ADLL'}),
+ (13.0, {'a': 'FLPL', 'b': 'AVAR', 'c': 'AVDR'}),
+ (13.0, {'a': 'AVJR', 'b': 'AVAR', 'c': 'AVDR'}),
+ (13.666666666666666, {'a': 'FLPR', 'b': 'AVAR', 'c': 'AVDR'})]
+```
+
+
+* `def scatter_motifs(motifs_, w_graph=False):`
+This function plots the network motif results such that the Z scores are on the Y-Axis and the N_real (number of appearances of each motif in the real network) is on the X-axis. 
+The `w_graph` bool parameter indicates whether or not to draw the actual circle above the scattered dot. 
+
+Example: 
+
+![image](https://github.com/user-attachments/assets/c29c8594-4330-42cb-b6e0-a2b9c1630f1e)
+
+*`def plot_motif_roles(motif: Motif, top=5):` This function plots a sorted bar plot for each of the roles in the given motif. Each such plot is sorted by the appearances of the neurons belonging to that role. 
+
+Example: 
+
+![image](https://github.com/user-attachments/assets/b6447965-2a47-4764-974f-c1a570822729)
+
+
+* `def draw_sub_graph(network: Network, neurons: list[str], full_pol=True, center=None):` This function draws the **induced subgraph** of a given list of neurons (in a list of string format) of the given network. For polarity network the bool flag `full_pol` controls whether or not 
+To display the full neurotransmitter or just the sign (i.e., +,- or c for complex). 
+
+
+Example
+```draw_sub_graph(network, ['RIAL', 'RMDVL', 'RMDDR', 'RIAR', 'RMDDL', 'RMDVR'], False)```
+
+![image](https://github.com/user-attachments/assets/a26daf91-869a-49e3-8d50-6e87d0da6d48)
+
