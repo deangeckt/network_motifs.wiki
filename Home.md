@@ -1,4 +1,5 @@
 # Network motif detection software
+This software receives an input network as well as other arguments, and detects its network motif.
 The main python entry is motif_search_main.py (will refer to as _main.py_) which can be ran via any shell / script in a command-line-argument fashion:
 ```
 motif_search_main.py —help                    					
