@@ -93,10 +93,22 @@ Example:
 
 * `def draw_sub_graph(network: Network, neurons: list[str], full_pol=True, center=None):` This function draws the **induced subgraph** of a given list of neurons (in a list of string format) of the given network. For polarity network the bool flag `full_pol` controls whether or not 
 To display the full neurotransmitter or just the sign (i.e., +,- or c for complex). 
+`center` could be one of neuron given in the list, it will change the layout such that this neuron is in the center.
 
 
 Example
 ```draw_sub_graph(network, ['RIAL', 'RMDVL', 'RMDDR', 'RIAR', 'RMDDL', 'RMDVR'], False)```
 
 ![image](https://github.com/user-attachments/assets/a26daf91-869a-49e3-8d50-6e87d0da6d48)
+
+
+* `def draw_neighbors(network: Network, neuron: str, n_type: str, full_pol=True):`
+Similar to the above, this function will draw an induced subgraph of the neighbors of the given `neuron`. `n_type` can be either ‘in’, ‘out’ or `both` in order to choose neurons with incoming / outgoing (or both) edges to `neuron`.
+And `full_pol` as described in `draw_sub_graph`.
+
+Example:
+```draw_neighbors(network, 'AVEL', 'out', True)```
+
+![image](https://github.com/user-attachments/assets/cc0c424a-4608-467a-a3bc-686bfd6aad9b)
+
 
