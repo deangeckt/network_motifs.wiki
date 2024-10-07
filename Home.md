@@ -103,7 +103,7 @@ The weight of the arrow corresponds to the number of synapses that are in the gi
 
 
 Example
-```draw_sub_graph(network, ['RIAL', 'RMDVL', 'RMDDR', 'RIAR', 'RMDDL', 'RMDVR'], Full_pol=True)```
+```draw_sub_graph(network, ['RIAL', 'RMDVL', 'RMDDR', 'RIAR', 'RMDDL', 'RMDVR'], full_pol=True)```
 
 ![image](https://github.com/user-attachments/assets/a26daf91-869a-49e3-8d50-6e87d0da6d48)
 
