@@ -99,11 +99,11 @@ Example:
 `def draw_sub_graph(network: Network, neurons: list[str], full_pol=True, center=None):` This function draws the **induced subgraph** of a given list of neurons (in a list of string format) of the given network. For polarity network the bool flag `full_pol` controls whether or not 
 To display the full neurotransmitter or just the sign (i.e., +,- or c for complex). 
 `center` could be one of neuron given in the list, it will change the layout such that this neuron is in the center.
-The weight of the arrow corresponds to the number of synapses are in that particular subgraph.
+The weight of the arrow corresponds to the number of synapses that are in the given subgraph.
 
 
 Example
-```draw_sub_graph(network, ['RIAL', 'RMDVL', 'RMDDR', 'RIAR', 'RMDDL', 'RMDVR'], False)```
+```draw_sub_graph(network, ['RIAL', 'RMDVL', 'RMDDR', 'RIAR', 'RMDDL', 'RMDVR'], Full_pol=True)```
 
 ![image](https://github.com/user-attachments/assets/a26daf91-869a-49e3-8d50-6e87d0da6d48)
 
