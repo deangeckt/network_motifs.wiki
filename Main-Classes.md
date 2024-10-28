@@ -34,7 +34,7 @@ Note that this class does not enumerate the subgraphs of each generated graph, m
 To determine whether a detected subgraph is a motif or not we check its significance against the generated random networks. This logic is implemented as a single python class: `MotifCriteria`, located in motif_criteria.py. 
 
 
-It has a single public method - `is_motif` which receives a candidate `Motif` - an object containing how many times this subgraph occurred in the real network (n_real) and its random samples, i.e., how many times it appeared in the random networks, , among other properties described in [[Data-structures#motif]].
+It has a single public method - `is_motif` which receives a candidate `Motif` - an object containing how many times this subgraph occurred in the real network (n_real) and its random samples, i.e., how many times it appeared in the random networks, among other properties described in [[Data-structures#motif]].
  
 It then determines whether or not it is a motif, an anti-motif or none and stores this information in the output object `MotifCriteriaResults`. This object also holds all the statistical information regarding this candidate, e.g., its Z Score, which is calculated as follows:
 
