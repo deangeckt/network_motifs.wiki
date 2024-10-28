@@ -82,7 +82,7 @@ Let’s look at an example with 2 polarity attributes: + and -. In the image bel
 ![image](https://github.com/user-attachments/assets/e99cdf31-673b-4dd3-8981-06eecadffb48)
 
 Note that the isomorhpic mappings are **mandatory** for polarity networks, thus 'large-polarity-motifs' are not supported!
-The situation is even worse, creating the isomorphic mappings has exponential runtime, adding polarity to the party makes it even slower! The number of attributes also has as effect on runtime ($$a^{|E|}$$), thus we couldn’t even create mappings for $k=4$ and $a=3$ (i.e., with complex synapses). 
+The situation is even worse, creating the isomorphic mappings has exponential runtime, adding polarity to the party makes it even slower! The number of attributes also has an effect on runtime ($$a^{|E|}$$), thus we couldn’t even create mappings for $k=4$ and $a=3$ (i.e., with complex synapses). 
 However, we do have mappings for $k=3$ with both $a=2,3$ and $k=4$ with $a=2$.
 
 
