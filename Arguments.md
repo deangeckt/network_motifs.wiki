@@ -49,7 +49,7 @@ Notice that we use default values (an example) for almost every argument, so it'
 - `-sa`, `--sub_graph_algorithm`
   - **Description:** Sub-graph enumeration algorithm.
   - **Type:** String
-  - **Choices:** `['mfinder_i', 'mfinder_ni', 'fanmod', 'triadic_census', 'specific']`
+  - **Choices:** `['mfinder_i', 'mfinder_ni', 'fanmod', 'triadic_census', 'netsci_wrapper', 'specific']`
   - **Default:** `mfinder_i`
 
 - `-k`, `--k`
